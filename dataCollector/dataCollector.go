@@ -1436,12 +1436,7 @@ func queryTCPSupport(nsServer, domainName string) analyzer.TCPCheckResult {
 		if timeout, ok := err.(net.Error); ok && timeout.Timeout() {
 			return analyzer.TCPCheckResult{Server: nsServer, Error: "tcp_timeout"}
 		}
-		unsupported := false
-		return analyzer.TCPCheckResult{
-			Server:       nsServer,
-			TCPSupported: &unsupported,
-			Error:        "tcp_connection_failed",
-		}
+		return analyzer.TCPCheckResult{Server: nsServer, Error: "tcp_connection_failed"}
 	}
 	if response == nil {
 		return analyzer.TCPCheckResult{Server: nsServer, Error: "tcp_null_response"}

@@ -22,13 +22,12 @@ func TestValidateTCPSupport(t *testing.T) {
 			expected: true,
 		},
 		{
-			name: "one server does not support TCP",
+			name: "protocol error is classified as non-TCP",
 			results: []TCPCheckResult{
 				{Server: "ns1.example", TCPSupported: &supported},
-				{Server: "ns2.example", TCPSupported: &unsupported, Error: "tcp_connection_failed"},
+				{Server: "ns2.example", TCPSupported: &unsupported, Error: "tcp_invalid_response"},
 			},
-			nonTCPCount:  1,
-			unverifiable: 1,
+			nonTCPCount: 1,
 		},
 		{
 			name: "no verifiable server",

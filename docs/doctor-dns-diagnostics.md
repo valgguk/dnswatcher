@@ -45,6 +45,24 @@ En recursividad, EDNS0 y TCP, los NS que no superan la comprobación inicial de 
 
 El payload de cada prueba conserva los resultados por servidor y los campos agregados. Por ejemplo, los diagnósticos de EDNS0 incluyen `edns0_validation`, `non_edns0_servers` y `unverifiable_servers`; los de TCP incluyen `tcp_support_validation`, `non_tcp_servers` y `unverifiable_servers`.
 
+### Ejecutar el diagnóstico TCP manualmente
+
+El diagnóstico `tcp_support` también se puede ejecutar bajo demanda con `cmd/tcp-check`, sin iniciar el colector ni conectarse a PostgreSQL. Si no se especifica un servidor, la herramienta descubre los NS del dominio usando el resolver UDP configurado y consulta cada uno por TCP/53:
+
+```sh
+go run ./cmd/tcp-check -domain niclabs.cl
+```
+
+Para consultar un nameserver puntual, usa `-server`. La opción `-resolver` cambia el resolver UDP usado para descubrir NS y `-timeout` configura el timeout de las consultas:
+
+```sh
+go run ./cmd/tcp-check -domain niclabs.cl -server ns1.niclabs.cl
+go run ./cmd/tcp-check -domain niclabs.cl -resolver 8.8.8.8:53
+go run ./cmd/tcp-check -domain niclabs.cl -timeout 4s
+```
+
+La salida JSON incluye `checks`, con el resultado observado por servidor, Rcode y latencia, además de `status` (`ok` o `warning`). `result` contiene el mismo payload de diagnóstico que se guarda en `domain_diagnostics`; ejecutar esta herramienta manualmente no escribe ni modifica datos en la base de datos.
+
 ### Interpretar la distribución SOA
 
 `result` del diagnóstico `soa_serial_sync` incluye `total_servers`, `responsive_servers`, `unverifiable_servers`, `distinct_serial_count`, `frequencies`, `modal_serial`, `has_modal_tie`, `highest_serial`, `serial_order_ambiguous` y `out_of_sync_servers`.

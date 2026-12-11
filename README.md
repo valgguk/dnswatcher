@@ -108,8 +108,6 @@ Asegúrese de agregar las variables de entorno $GOROOT y $GOPATH
 Esta operación puede tardar de algunos minutos a varias horas dependiendo del tamaño de la lista de dominios que se quieren analizar y de las capacidades de la máquina que se esté utilizando.
 
 
-
-
 ## Utilizando Docker:
 
         

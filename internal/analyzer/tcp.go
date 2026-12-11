@@ -22,10 +22,9 @@ func ValidateTCPSupport(results []TCPCheckResult) TCPDiagnosis {
 		UnverifiableServers: []TCPCheckResult{},
 	}
 	for _, result := range results {
-		if result.Error != "" || result.TCPSupported == nil {
+		if result.TCPSupported == nil || (*result.TCPSupported && result.Error != "") {
 			diagnosis.UnverifiableServers = append(diagnosis.UnverifiableServers, result)
-		}
-		if result.TCPSupported != nil && !*result.TCPSupported {
+		} else if !*result.TCPSupported {
 			diagnosis.NonTCPServers = append(diagnosis.NonTCPServers, result)
 		}
 	}
